@@ -1,3 +1,7 @@
 [submodule "engine/ppsspp"]
 	path = engine/ppsspp
 	url = https://github.com/hrydgard/ppsspp.git
+
+[submodule "third_party/Ametrine"]
+	path = third_party/Ametrine
+	url = https://github.com/kiraponz/Ametrine.git
