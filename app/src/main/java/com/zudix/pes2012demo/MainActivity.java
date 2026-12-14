@@ -111,32 +111,23 @@ public class MainActivity extends Activity {
                 text(c,fit(importStatus,58),w*.08f,h*.78f,h*.035f,0xff9fc4dc);
                 text(c,"ISO • CSO • BIN • IMG • ZIP • ДРУГОЕ",w*.08f,h*.88f,h*.03f,0xff7897ad);text(c,"НАЗАД",w*.84f,h*.91f,h*.04f,Color.WHITE);
             }else{
-                panel(c,w*.36f,h*.025f,w*.64f,h*.12f,0xee0a1a2b,12);text(c,"ХОЗЯЕВА  0 : 0  ГОСТИ",w*.405f,h*.095f,h*.045f,Color.WHITE);
-                p.setShader(new LinearGradient(0,h*.15f,0,h,0xff258b50,0xff105b37,Shader.TileMode.CLAMP));c.drawRoundRect(w*.20f,h*.15f,w*.80f,h*.96f,10,10,p);p.setShader(null);
-                p.setColor(0xffd5f1df);p.setStyle(Paint.Style.STROKE);p.setStrokeWidth(3);c.drawRect(w*.22f,h*.17f,w*.78f,h*.94f,p);c.drawLine(w*.22f,h*.55f,w*.78f,h*.55f,p);c.drawCircle(w*.5f,h*.55f,h*.09f,p);c.drawRect(w*.37f,h*.17f,w*.63f,h*.31f,p);c.drawRect(w*.37f,h*.80f,w*.63f,h*.94f,p);p.setStyle(Paint.Style.FILL);
-                player(c,w*px,h*py,14,0xfff5f7fb);player(c,w*.43f,h*.38f,13,0xffe6c342);player(c,w*.57f,h*.42f,13,0xffe6c342);player(c,w*.48f,h*.29f,13,0xffd64b4b);player(c,w*.61f,h*.32f,13,0xffd64b4b);
-                p.setColor(Color.WHITE);c.drawCircle(w*bx,h*by,7,p);text(c,action,w*.025f,h*.20f,h*.04f,0xff8ee5ff);
-                p.setColor(0x99506070);c.drawCircle(w*.105f,h*.72f,62,p);p.setColor(0xffd8e5ee);c.drawCircle(w*(.105f+joyX*.045f),h*(.72f+joyY*.045f),25,p);
-                float ax=w*.89f,ay=h*.70f,r=Math.min(w*.031f,h*.083f);
-                xbox(c,"Y",ax,ay-r*1.45f,r,0xffd6b52e);xbox(c,"X",ax-r*1.45f,ay,r,0xff2879c7);xbox(c,"B",ax+r*1.45f,ay,r,0xffbd3d45);xbox(c,"A",ax,ay+r*1.45f,r,0xff31965a);
-                pill(c,"LB",w*.70f,h*.16f,w*.79f,h*.25f,false);pill(c,"RB",w*.81f,h*.16f,w*.90f,h*.25f,false);
-                pill(c,"LT",w*.70f,h*.28f,w*.79f,h*.37f,false);pill(c,"RT",w*.81f,h*.28f,w*.90f,h*.37f,false);
-                text(c,"НАЗАД",w*.025f,h*.95f,h*.04f,Color.WHITE);
+                p.setShader(new LinearGradient(0,0,w,h,0xff10263b,0xff050b13,Shader.TileMode.CLAMP));c.drawRect(0,0,w,h,p);p.setShader(null);
+                text(c,"PES 2011",w*.08f,h*.18f,h*.10f,Color.WHITE);
+                text(c,"ИГРОВОЙ ДВИЖОК НЕ ПОДКЛЮЧЁН",w*.08f,h*.39f,h*.055f,0xffffd45a);
+                text(c,"Это меню и импорт файлов. Настоящий матч",w*.08f,h*.50f,h*.042f,Color.WHITE);
+                text(c,"появится после подключения совместимого движка PES 2011.",w*.08f,h*.57f,h*.038f,0xffb8cbd8);
+                pill(c,"НАЗАД В МЕНЮ",w*.08f,h*.75f,w*.40f,h*.88f,true);
             }
         }
         String fit(String s,int max){return s.length()>max?s.substring(0,max-3)+"...":s;}
         public boolean onTouchEvent(MotionEvent e){
             float x=e.getX(),y=e.getY(),w=getWidth(),h=getHeight();
-            if(page==4&&(e.getAction()==MotionEvent.ACTION_MOVE||e.getAction()==MotionEvent.ACTION_DOWN)&&x<w*.23f&&y>h*.48f){joyX=Math.max(-1,Math.min(1,(x/w-.105f)*8));joyY=Math.max(-1,Math.min(1,(y/h-.72f)*6));px=Math.max(.25f,Math.min(.75f,px+joyX*.012f));py=Math.max(.19f,Math.min(.92f,py+joyY*.012f));invalidate();return true;}
+
             if(e.getAction()==MotionEvent.ACTION_UP){
                 if(page==0){if(y>h*.37f&&y<h*.54f)page=4;else if(y>h*.55f&&y<h*.70f)page=1;else if(y>h*.72f&&y<h*.88f)page=3;}
                 else if(page==1){if(y>h*.30f&&y<h*.83f){int col=x>w*.48f?1:0,row=y>h*.57f?1:0;selected=row*2+col;page=4;action="НАЧАТЬ МАТЧ";}else if(y>h*.85f)page=0;}
                 else if(page==3){if(y>h*.38f&&y<h*.60f)chooseGameFile();else if(y>h*.85f)page=0;}
-                else if(page==4){
-                    if(x<w*.15f&&y>h*.88f){page=0;joyX=joyY=0;}
-                    else if(x>w*.80f&&y>h*.52f){float ax=w*.89f,ay=h*.70f,r=Math.min(w*.031f,h*.083f);if(y<ay-r*.55f)action="ПАС В РАЗРЕЗ (Y)";else if(x<ax-r*.6f)action="НАВЕС (X)";else if(x>ax+r*.6f)action="УДАР (B)";else action="ПАС (A)";bx=Math.max(.25f,Math.min(.75f,px+.05f));by=Math.max(.19f,py-.08f);}
-                    else if(x>w*.68f&&y<h*.40f){if(y<h*.26f)action=x<w*.80f?"СМЕНА ИГРОКА (LB)":"ФИНТ (RB)";else action=x<w*.80f?"ПРИКРЫТЬ МЯЧ (LT)":"УСКОРЕНИЕ (RT)";}
-                }
+                else if(page==4){page=0;}
                 joyX=joyY=0;invalidate();
             }return true;
         }
