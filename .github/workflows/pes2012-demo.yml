@@ -2,7 +2,7 @@ name: Build PES 2012 Mobile Demo APK
 on:
   workflow_dispatch:
   push:
-    branches: [pes2012-mobile-demo]
+    branches: [pes2012-mobile-demo, armsx2-integration-research]
 permissions:
   contents: read
 jobs:
