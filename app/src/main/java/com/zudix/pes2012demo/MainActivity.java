@@ -14,7 +14,7 @@ import java.io.*;
 
 public class MainActivity extends Activity {
     static final int PICK_GAME = 701;
-    String importedName = "Файл не выбран", importStatus = "Выберите файл PES для импорта";
+    String importedName = "Файл не выбран", importStatus = "Выберите образ диска PES в формате ISO";
     Game gameView;
     public void onCreate(Bundle b) {
         super.onCreate(b);
@@ -38,6 +38,7 @@ public class MainActivity extends Activity {
         super.onActivityResult(requestCode,resultCode,data);
         if(requestCode==PICK_GAME&&resultCode==RESULT_OK&&data!=null&&data.getData()!=null){
             Uri uri=data.getData();String name=displayName(uri);
+            if(!name.toLowerCase(java.util.Locale.ROOT).endsWith(".iso")){importStatus="Нужен файл с расширением .iso";Toast.makeText(this,importStatus,Toast.LENGTH_LONG).show();gameView.invalidate();return;}
             try{
                 File dir=new File(getFilesDir(),"imported_games");if(!dir.exists())dir.mkdirs();
                 File out=new File(dir,name.replaceAll("[^a-zA-Z0-9._-]","_"));
@@ -109,7 +110,7 @@ public class MainActivity extends Activity {
                 pill(c,"ВЫБРАТЬ ФАЙЛ PES",w*.08f,h*.40f,w*.48f,h*.56f,true);
                 text(c,"FILE: "+fit(importedName,38),w*.08f,h*.69f,h*.04f,Color.WHITE);
                 text(c,fit(importStatus,58),w*.08f,h*.78f,h*.035f,0xff9fc4dc);
-                text(c,"ISO • CSO • BIN • IMG • ZIP • ДРУГОЕ",w*.08f,h*.88f,h*.03f,0xff7897ad);text(c,"НАЗАД",w*.84f,h*.91f,h*.04f,Color.WHITE);
+                text(c,"ПОДДЕРЖИВАЕТСЯ ТОЛЬКО ОБРАЗ .ISO",w*.08f,h*.88f,h*.03f,0xff7897ad);text(c,"НАЗАД",w*.84f,h*.91f,h*.04f,Color.WHITE);
             }else{
                 p.setShader(new LinearGradient(0,0,w,h,0xff10263b,0xff050b13,Shader.TileMode.CLAMP));c.drawRect(0,0,w,h,p);p.setShader(null);
                 text(c,"PES 2011",w*.08f,h*.18f,h*.10f,Color.WHITE);
