@@ -5,6 +5,7 @@ on:
   push:
     branches:
       - main
+      - zudix-menu-redesign
 
 permissions:
   contents: read
