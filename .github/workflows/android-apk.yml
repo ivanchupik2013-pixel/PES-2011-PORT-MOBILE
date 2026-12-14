@@ -30,6 +30,8 @@ jobs:
         working-directory: engine/ppsspp
         run: |
           sed -i 's/<string name="app_name">PPSSPP<\/string>/<string name="app_name">ZUDIX<\/string>/' android/res/values/strings.xml
+          # Replace visible product-name mentions in bundled UI translations, not code identifiers.
+          find assets/lang -type f -name "*.ini" -exec sed -i "s/PPSSPP/ZUDIX/g" {} +
           mkdir -p android/normal/res/mipmap-anydpi-v26 android/normal/res/drawable
           cat > android/normal/res/mipmap-anydpi-v26/ic_launcher.xml <<'EOF'
           <?xml version="1.0" encoding="utf-8"?>
