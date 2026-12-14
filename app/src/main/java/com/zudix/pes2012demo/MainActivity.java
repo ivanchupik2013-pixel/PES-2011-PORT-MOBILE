@@ -90,7 +90,9 @@ public class MainActivity extends Activity {
             float w=getWidth(),h=getHeight();c.drawColor(0xff07111c);
             if(page==0){
                 p.setShader(new LinearGradient(0,0,w,h,0xff0b2035,0xff07111c,Shader.TileMode.CLAMP));c.drawRect(0,0,w,h,p);p.setShader(null);
-                avatar(c,w*.77f,h*.40f,h*.20f);\n                text(c,"ЛИОНЕЛЬ МЕССИ",w*.66f,h*.64f,h*.045f,Color.WHITE);\n                text(c,"№10",w*.735f,h*.70f,h*.04f,0xffffd45a);
+                avatar(c,w*.77f,h*.40f,h*.20f);
+                text(c,"ЛИОНЕЛЬ МЕССИ",w*.66f,h*.64f,h*.045f,Color.WHITE);
+                text(c,"№10",w*.735f,h*.70f,h*.04f,0xffffd45a);
                 text(c,"PES 2011",w*.075f,h*.22f,h*.16f,Color.WHITE);
                 text(c,"МОБИЛЬНАЯ ВЕРСИЯ • ДЕМО",w*.08f,h*.30f,h*.035f,0xff61d8ff);
                 pill(c,"НАЧАТЬ МАТЧ",w*.08f,h*.39f,w*.46f,h*.52f,true);
