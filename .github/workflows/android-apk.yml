@@ -26,6 +26,48 @@ jobs:
           java-version: '17'
           cache: gradle
 
+      - name: Apply ZUDIX branding
+        working-directory: engine/ppsspp
+        run: |
+          sed -i 's/<string name="app_name">PPSSPP<\/string>/<string name="app_name">ZUDIX<\/string>/' android/res/values/strings.xml
+          mkdir -p android/normal/res/mipmap-anydpi-v26 android/normal/res/drawable
+          cat > android/normal/res/mipmap-anydpi-v26/ic_launcher.xml <<'EOF'
+          <?xml version="1.0" encoding="utf-8"?>
+          <adaptive-icon xmlns:android="http://schemas.android.com/apk/res/android">
+              <background android:drawable="@color/zudix_icon_background"/>
+              <foreground android:drawable="@drawable/zudix_icon_foreground"/>
+          </adaptive-icon>
+          EOF
+          cat > android/normal/res/mipmap-anydpi-v26/ic_launcher_round.xml <<'EOF'
+          <?xml version="1.0" encoding="utf-8"?>
+          <adaptive-icon xmlns:android="http://schemas.android.com/apk/res/android">
+              <background android:drawable="@color/zudix_icon_background"/>
+              <foreground android:drawable="@drawable/zudix_icon_foreground"/>
+          </adaptive-icon>
+          EOF
+          cat > android/normal/res/values/zudix_icon.xml <<'EOF'
+          <?xml version="1.0" encoding="utf-8"?>
+          <resources><color name="zudix_icon_background">#10051F</color></resources>
+          EOF
+          cat > android/normal/res/drawable/zudix_icon_foreground.xml <<'EOF'
+          <?xml version="1.0" encoding="utf-8"?>
+          <vector xmlns:android="http://schemas.android.com/apk/res/android"
+              android:width="108dp" android:height="108dp" android:viewportWidth="108" android:viewportHeight="108">
+              <path android:fillColor="#00000000" android:strokeColor="#B66CFF" android:strokeWidth="3"
+                  android:pathData="M18,54 C18,32 34,18 54,18 C74,18 90,32 90,54 C90,76 74,90 54,90 C34,90 18,76 18,54 Z"/>
+              <path android:fillColor="#F5F0FF" android:pathData="M28,43 L44,43 L44,50 L36,50 L36,58 L44,58 L44,65 L28,65 L28,58 L36,58 L36,50 L28,50 Z"/>
+              <path android:fillColor="#F5F0FF" android:pathData="M53,39 L80,39 L80,46 L63,62 L80,62 L80,69 L52,69 L52,62 L69,46 L53,46 Z"/>
+              <path android:fillColor="#B66CFF" android:pathData="M48,48 L53,48 L53,60 L48,60 Z M43,53 L58,53 L58,58 L43,58 Z"/>
+          </vector>
+          EOF
+
+      - name: Set up Java 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+          cache: gradle
+
       - name: Build Android debug APK
         working-directory: engine/ppsspp
         run: |
