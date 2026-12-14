@@ -46,7 +46,7 @@ public class MainActivity extends Activity {
                 File out=new File(dir,name.replaceAll("[^a-zA-Z0-9._-]","_"));
                 InputStream in=getContentResolver().openInputStream(uri);FileOutputStream os=new FileOutputStream(out);
                 byte[] buf=new byte[65536];int n;while((n=in.read(buf))>0)os.write(buf,0,n);
-                in.close();os.close();importedName=name;importStatus="Импортировано • "+(out.length()/1048576)+" МБ";
+                in.close();os.close();importedName=name; IsoInspector.Result isoCheck=IsoInspector.inspect(getContentResolver(),uri); importStatus=isoCheck.valid ? ("ISO-9660: "+isoCheck.volumeName+" • "+(out.length()/1048576)+" МБ") : ("Файл скопирован, но ISO не подтверждён: "+isoCheck.message);
                 Toast.makeText(this,"Импортирован: "+name,Toast.LENGTH_LONG).show();
             }catch(Exception ex){importStatus="Ошибка импорта: "+ex.getClass().getSimpleName();Toast.makeText(this,importStatus,Toast.LENGTH_LONG).show();}
             gameView.invalidate();
