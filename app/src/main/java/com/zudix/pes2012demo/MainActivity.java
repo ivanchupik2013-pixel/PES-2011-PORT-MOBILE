@@ -15,6 +15,7 @@ import java.io.*;
 public class MainActivity extends Activity {
     static final int PICK_GAME = 701;
     String importedName = "Файл не выбран", importStatus = "Выберите образ диска PES в формате ISO";
+    Uri selectedIsoUri = null;
     Game gameView;
     public void onCreate(Bundle b) {
         super.onCreate(b);
@@ -39,6 +40,7 @@ public class MainActivity extends Activity {
         if(requestCode==PICK_GAME&&resultCode==RESULT_OK&&data!=null&&data.getData()!=null){
             Uri uri=data.getData();String name=displayName(uri);
             if(!name.toLowerCase(java.util.Locale.ROOT).endsWith(".iso")){importStatus="Нужен файл с расширением .iso";Toast.makeText(this,importStatus,Toast.LENGTH_LONG).show();gameView.invalidate();return;}
+            selectedIsoUri=uri;
             try{
                 File dir=new File(getFilesDir(),"imported_games");if(!dir.exists())dir.mkdirs();
                 File out=new File(dir,name.replaceAll("[^a-zA-Z0-9._-]","_"));
@@ -110,7 +112,9 @@ public class MainActivity extends Activity {
                 pill(c,"ВЫБРАТЬ ФАЙЛ PES",w*.08f,h*.40f,w*.48f,h*.56f,true);
                 text(c,"FILE: "+fit(importedName,38),w*.08f,h*.69f,h*.04f,Color.WHITE);
                 text(c,fit(importStatus,58),w*.08f,h*.78f,h*.035f,0xff9fc4dc);
-                text(c,"ПОДДЕРЖИВАЕТСЯ ТОЛЬКО ОБРАЗ .ISO",w*.08f,h*.88f,h*.03f,0xff7897ad);text(c,"НАЗАД",w*.84f,h*.91f,h*.04f,Color.WHITE);
+                text(c,"ПОДДЕРЖИВАЕТСЯ ТОЛЬКО ОБРАЗ .ISO",w*.08f,h*.84f,h*.03f,0xff7897ad);
+                if(selectedIsoUri!=null)pill(c,"ОТКРЫТЬ ISO В ДРУГОМ ПРИЛОЖЕНИИ",w*.08f,h*.88f,w*.62f,h*.98f,true);
+                text(c,"НАЗАД",w*.84f,h*.91f,h*.04f,Color.WHITE);
             }else{
                 p.setShader(new LinearGradient(0,0,w,h,0xff10263b,0xff050b13,Shader.TileMode.CLAMP));c.drawRect(0,0,w,h,p);p.setShader(null);
                 text(c,"PES 2011",w*.08f,h*.18f,h*.10f,Color.WHITE);
@@ -120,6 +124,19 @@ public class MainActivity extends Activity {
                 pill(c,"НАЗАД В МЕНЮ",w*.08f,h*.75f,w*.40f,h*.88f,true);
             }
         }
+        void openIsoExternally(){
+            if(selectedIsoUri==null)return;
+            try{
+                Intent view=new Intent(Intent.ACTION_VIEW);
+                view.setDataAndType(selectedIsoUri,"application/octet-stream");
+                view.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION);
+                startActivity(Intent.createChooser(view,"Открыть ISO"));
+            }catch(android.content.ActivityNotFoundException ex){
+                Toast.makeText(MainActivity.this,"Нет приложения для открытия ISO. Файл сохранён.",Toast.LENGTH_LONG).show();
+            }catch(Exception ex){
+                Toast.makeText(MainActivity.this,"Не удалось передать ISO.",Toast.LENGTH_LONG).show();
+            }
+        }
         String fit(String s,int max){return s.length()>max?s.substring(0,max-3)+"...":s;}
         public boolean onTouchEvent(MotionEvent e){
             float x=e.getX(),y=e.getY(),w=getWidth(),h=getHeight();
@@ -127,7 +144,7 @@ public class MainActivity extends Activity {
             if(e.getAction()==MotionEvent.ACTION_UP){
                 if(page==0){if(y>h*.37f&&y<h*.54f)page=4;else if(y>h*.55f&&y<h*.70f)page=1;else if(y>h*.72f&&y<h*.88f)page=3;}
                 else if(page==1){if(y>h*.30f&&y<h*.83f){int col=x>w*.48f?1:0,row=y>h*.57f?1:0;selected=row*2+col;page=4;action="НАЧАТЬ МАТЧ";}else if(y>h*.85f)page=0;}
-                else if(page==3){if(y>h*.38f&&y<h*.60f)chooseGameFile();else if(y>h*.85f)page=0;}
+                else if(page==3){if(y>h*.38f&&y<h*.60f)chooseGameFile();else if(selectedIsoUri!=null&&y>h*.86f&&x<w*.68f)openIsoExternally();else if(y>h*.85f)page=0;}
                 else if(page==4){page=0;}
                 joyX=joyY=0;invalidate();
             }return true;
